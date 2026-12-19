@@ -1997,6 +1997,37 @@
   }
 
   /* ============================================================
+     资源加载失败自动重试（CDN 偶发 503 时兜底）
+     ============================================================ */
+  function bindImageRetry(img, max){
+    if (!img) return;
+    var tries = 0;
+    img.addEventListener('error', function(){
+      if (tries >= max) return;
+      tries++;
+      var base = img.src.split('#')[0].split('?')[0];
+      setTimeout(function(){ img.src = base + '?r=' + Date.now(); }, 500 * tries);
+    });
+  }
+  bindImageRetry(document.querySelector('.hz-face'), 5);
+  bindImageRetry(document.querySelector('.hz-hand'), 5);
+
+  function bindAudioRetry(el, max){
+    if (!el) return;
+    var tries = 0;
+    el.addEventListener('error', function(){
+      if (tries >= max) return;
+      tries++;
+      var base = el.src.split('#')[0].split('?')[0];
+      setTimeout(function(){
+        try { el.src = base + '?r=' + Date.now(); el.load(); } catch(e){}
+      }, 700 * tries);
+    });
+  }
+  bindAudioRetry(audio, 4);
+  bindAudioRetry(screamAudio, 4);
+
+  /* ============================================================
      预热
      ============================================================ */
   try {
