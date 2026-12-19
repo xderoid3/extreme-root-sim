@@ -1030,27 +1030,48 @@
     border-radius: 4px;
   }
   .d-tag.lock{ color: #ff5a5a; background: rgba(255, 40, 40, .12); }
-  .btn-restart{
-    position: absolute; left: 50%;
+  .b9-note{
+    margin-top: 8px;
+    font-family: var(--mono); font-size: 10px; letter-spacing: .04em;
+    color: rgba(255, 100, 90, .88);
+    opacity: 0;
+    transition: opacity .3s ease;
+  }
+  .b9-note.show{ opacity: 1; }
+  .b9-actions{
+    position: absolute; left: 0; right: 0;
     bottom: calc(18px + env(safe-area-inset-bottom, 0px));
-    transform: translateX(-50%);
     z-index: 4;
-    padding: 10px 26px;
+    display: flex; justify-content: center; gap: 10px;
+    padding: 0 14px;
+    pointer-events: none;
+  }
+  .b9-btn{
+    pointer-events: auto;
+    display: inline-flex; align-items: center; justify-content: center;
+    height: 42px; padding: 0 20px; line-height: 1;
     border-radius: 999px;
     border: 1px solid rgba(255, 80, 80, .5);
     background: rgba(255, 30, 30, .10);
     color: #ff6a6a;
-    font-size: 13.5px; font-weight: 700; letter-spacing: .14em; text-indent: .14em;
+    font-size: 13.5px; font-weight: 700; letter-spacing: .1em; text-indent: .1em;
     white-space: nowrap;
     cursor: pointer;
     opacity: 0;
     transition: background .15s ease, transform .1s ease;
   }
-  .btn-restart:active{ transform: translateX(-50%) scale(.96); }
-  .view.active .btn-restart{ animation: btnIn .3s ease 2.45s forwards; }
+  .b9-btn:active{ transform: scale(.96); }
+  .b9-btn.force{
+    border: 1px solid rgba(255, 70, 50, .9);
+    background: linear-gradient(180deg, #ff3a2f, #b40000);
+    color: #fff;
+    box-shadow: 0 6px 18px rgba(255, 0, 0, .3), 0 0 22px rgba(255, 30, 30, .35);
+  }
+  .view.active .b9-btn{ animation: btnIn .3s ease 2.45s forwards; }
+  .view.active .b9-btn.force{ animation-delay: 2.62s; }
   @keyframes btnIn{
-    from{ opacity: 0; transform: translateX(-50%) translateY(8px); }
-    to{ opacity: 1; transform: translateX(-50%) translateY(0); }
+    from{ opacity: 0; transform: translateY(8px); }
+    to{ opacity: 1; transform: translateY(0); }
   }
 
   /* ============================================================
@@ -1721,6 +1742,177 @@
   .rp-pct{ font-family: var(--mono); font-size: 13px; font-weight: 700; color: #ff5a5a; font-variant-numeric: tabular-nums; }
   .rp-msg{ white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 
+  /* ============================================================
+     视图 16：9008强制修复 → 99% 被拦截
+     ============================================================ */
+  #view-force{ background: #050404; overflow: hidden; }
+  #view-force::before{
+    content: ""; position: absolute; inset: 0;
+    background:
+      radial-gradient(90% 55% at 50% 24%, rgba(255, 120, 30, .10), transparent 65%),
+      radial-gradient(110% 70% at 50% 108%, rgba(90, 0, 0, .30), transparent 62%);
+  }
+  .fr-top{
+    position: absolute; top: 0; left: 0; right: 0; z-index: 3;
+    height: calc(44px + env(safe-area-inset-top, 0px));
+    padding: env(safe-area-inset-top, 0px) 16px 0;
+    display: flex; align-items: center; gap: 10px;
+    background: linear-gradient(180deg, rgba(255, 255, 255, .045), rgba(255, 255, 255, .01));
+    border-bottom: 1px solid rgba(255, 255, 255, .07);
+    font-family: var(--mono); font-size: 11px; color: #8f8f97;
+  }
+  .fr-kicker{
+    flex: 1; min-width: 0;
+    white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+    letter-spacing: .08em; color: #b0a59a;
+  }
+  .fr-head{
+    position: absolute; left: 18px; right: 18px;
+    top: calc(64px + env(safe-area-inset-top, 0px));
+    z-index: 3;
+  }
+  .fr-k2{
+    font-family: var(--mono); font-size: 10px; letter-spacing: .22em;
+    color: rgba(255, 150, 80, .65);
+  }
+  .fr-title{
+    margin-top: 10px;
+    font-size: clamp(30px, 9.6cqw, 42px);
+    font-weight: 900; line-height: 1.1; letter-spacing: .02em;
+    color: #ff7a2a;
+    text-shadow: 0 0 18px rgba(255, 110, 30, .55), 0 0 50px rgba(255, 60, 0, .3);
+  }
+  .fr-sub{ margin-top: 10px; font-size: 12px; letter-spacing: .06em; color: #9b958f; }
+  .fr-mid{
+    position: absolute; left: 0; right: 0; top: 27%; z-index: 3;
+    display: flex; flex-direction: column; align-items: center;
+    padding: 0 22px;
+  }
+  .fr-pct{
+    display: flex; align-items: baseline; gap: 2px;
+    font-family: var(--mono); font-weight: 700; line-height: 1;
+    color: #ff8a3a;
+    text-shadow: 0 0 22px rgba(255, 110, 30, .55);
+    font-variant-numeric: tabular-nums;
+  }
+  .fr-pct span{ font-size: clamp(72px, 26cqw, 104px); }
+  .fr-pct em{ font-size: clamp(26px, 9cqw, 36px); font-style: normal; opacity: .8; }
+  .fr-bar{
+    margin-top: 18px; width: 100%; max-width: 300px; height: 9px;
+    border-radius: 99px; background: #1c1816; overflow: hidden;
+    box-shadow: inset 0 1px 2px rgba(0, 0, 0, .6), 0 0 0 1px rgba(255, 255, 255, .06);
+  }
+  .fr-bar i{
+    display: block; height: 100%; width: 0;
+    border-radius: inherit;
+    background: linear-gradient(90deg, #b34a00, #ff8a2a 55%, #ffd27a);
+    box-shadow: 0 0 14px rgba(255, 130, 40, .8);
+  }
+  .fr-log{
+    margin-top: 20px; width: 100%; max-width: 300px;
+    min-height: 132px;
+    padding: 12px 13px;
+    display: flex; flex-direction: column; gap: 7px;
+    font-family: var(--mono); font-size: 11px; line-height: 1.4;
+    color: #b9b2ab;
+    background: rgba(16, 13, 11, .82);
+    border: 1px solid rgba(255, 255, 255, .08);
+    border-radius: 12px;
+  }
+  .fr-log-line{
+    display: flex; gap: 8px;
+    white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+  }
+  .fr-log-line .ok{ flex: none; color: #ff9a45; }
+  .fr-log-line.bad{ color: #ff4444; font-weight: 700; }
+  .fr-log-line.bad .ok{ color: #ff4444; }
+  #view-force.blocked .fr-title{ color: #ff2222; text-shadow: 0 0 18px rgba(255, 30, 30, .65); }
+  #view-force.blocked .fr-sub{ color: #ff8a8a; }
+  #view-force.blocked .fr-pct{
+    color: #ff2a2a; text-shadow: 0 0 22px rgba(255, 30, 30, .65);
+    animation: frPctBlink .5s steps(2) infinite;
+  }
+  @keyframes frPctBlink{
+    0%, 100%{ opacity: 1; }
+    50%{ opacity: .45; }
+  }
+  #view-force.blocked .fr-bar{
+    box-shadow: inset 0 1px 2px rgba(0, 0, 0, .6), 0 0 0 1px rgba(255, 60, 60, .55), 0 0 22px rgba(255, 20, 20, .35);
+  }
+  #view-force.blocked .fr-bar i{
+    background: linear-gradient(90deg, #7a0000, #ff1e1e);
+    box-shadow: 0 0 14px rgba(255, 30, 30, .85);
+  }
+  #view-force.blocked .fr-mid{ animation: frShake .42s cubic-bezier(.36, .07, .19, .97) both; }
+  @keyframes frShake{
+    0%, 100%{ transform: translate(0, 0); }
+    20%{ transform: translate(-5px, 2px); }
+    40%{ transform: translate(5px, -2px); }
+    60%{ transform: translate(-3px, 1px); }
+    80%{ transform: translate(3px, -1px); }
+  }
+  .fr-block{
+    position: absolute; inset: 0; z-index: 6;
+    display: flex; align-items: center; justify-content: center;
+    pointer-events: none;
+    opacity: 0;
+    background:
+      repeating-linear-gradient(135deg, rgba(255, 20, 20, 0) 0 26px, rgba(255, 20, 20, .10) 26px 52px),
+      radial-gradient(95% 70% at 50% 50%, rgba(20, 0, 0, 0) 20%, rgba(30, 0, 0, .74) 100%);
+    transition: opacity .16s ease;
+  }
+  #view-force.blocked .fr-block{ opacity: 1; }
+  .fr-stamp{
+    margin: 0 22px;
+    padding: 14px 22px 16px;
+    text-align: center;
+    background: rgba(12, 4, 4, .9);
+    border: 3px solid #ff2a2a;
+    border-radius: 16px;
+    box-shadow: 0 0 0 1px rgba(255, 40, 40, .25), 0 0 60px rgba(255, 20, 20, .55), inset 0 0 34px rgba(255, 20, 20, .16);
+    transform: rotate(-4deg) scale(2.1);
+    opacity: 0;
+  }
+  #view-force.blocked .fr-stamp{ animation: frStamp .34s cubic-bezier(.2, .9, .3, 1.25) .08s both; }
+  @keyframes frStamp{
+    from{ opacity: 0; transform: rotate(-4deg) scale(2.1); }
+    to{ opacity: 1; transform: rotate(-4deg) scale(1); }
+  }
+  .fr-stamp-cn{
+    font-size: 46px; font-weight: 900; line-height: 1.05;
+    letter-spacing: .14em; text-indent: .14em;
+    color: #ff2a2a;
+    text-shadow: 0 0 22px rgba(255, 30, 30, .8);
+  }
+  .fr-stamp-en{
+    margin-top: 6px;
+    font-family: var(--mono); font-size: 11px;
+    letter-spacing: .3em; text-indent: .3em;
+    color: rgba(255, 110, 110, .85);
+  }
+  .fr-stamp-sub{
+    margin-top: 12px; padding-top: 10px;
+    border-top: 1px dashed rgba(255, 90, 90, .4);
+    font-size: 12.5px; font-weight: 700; letter-spacing: .04em;
+    color: #ffd9d4;
+  }
+  .fr-stamp-from{
+    margin-top: 5px;
+    font-family: var(--mono); font-size: 10.5px; letter-spacing: .04em;
+    color: #b48b8b;
+  }
+  .fr-flash{
+    position: absolute; inset: 0; z-index: 7; pointer-events: none;
+    background: radial-gradient(circle at 50% 50%, #fff 0%, rgba(255, 60, 40, .85) 30%, rgba(255, 0, 0, 0) 70%);
+    opacity: 0;
+  }
+  #view-force.blocked .fr-flash{ animation: frFlash .5s ease-out both; }
+  @keyframes frFlash{
+    0%{ opacity: 0; }
+    15%{ opacity: 1; }
+    100%{ opacity: 0; }
+  }
+
   /* 手机震屏 */
   .phone.shake{ animation: phoneShake .5s cubic-bezier(.36, .07, .19, .97) both; }
   @keyframes phoneShake{
@@ -1879,6 +2071,7 @@
             <div class="b9-line l4">SYSTEN NOT JIE SHOU GUANG BO</div>
           </div>
           <div class="b9-state"><i></i><span>设备已熔断 · 无响应</span></div>
+          <div class="b9-note" id="b9-note"></div>
         </div>
         <aside class="b9-dir">
           <div class="dir-head">目录文件</div>
@@ -1895,7 +2088,38 @@
           </ul>
         </aside>
       </div>
-      <button class="btn-restart" id="btn-restart" type="button">↻ 重启设备</button>
+      <div class="b9-actions">
+        <button class="b9-btn force" id="btn-force" type="button">⚡ 强制修复</button>
+        <button class="b9-btn" id="btn-restart" type="button">↻ 重启设备</button>
+      </div>
+    </section>
+
+    <!-- ================= 视图：9008强制修复 → 99% 被拦截 ================= -->
+    <section class="view" id="view-force">
+      <div class="fr-top">
+        <span class="con-dots" aria-hidden="true"><i></i><i></i><i></i></span>
+        <span class="fr-kicker">EDL · 9008 · FORCE FLASH</span>
+        <span class="con-tag">模拟</span>
+      </div>
+      <div class="fr-head">
+        <div class="fr-k2">// BYPASS · FORCE REPAIR</div>
+        <div class="fr-title" id="fr-title">9008强制修复</div>
+        <div class="fr-sub" id="fr-sub">已绕过权限校验 · 强制写入中</div>
+      </div>
+      <div class="fr-mid">
+        <div class="fr-pct"><span id="fr-pct">0</span><em>%</em></div>
+        <div class="fr-bar"><i id="fr-bar-fill"></i></div>
+        <div class="fr-log" id="fr-log"></div>
+      </div>
+      <div class="fr-block" aria-hidden="true">
+        <div class="fr-stamp">
+          <div class="fr-stamp-cn">已拦截</div>
+          <div class="fr-stamp-en">INTERCEPTED · 99%</div>
+          <div class="fr-stamp-sub">强制修复被拦截 · 写入已中止</div>
+          <div class="fr-stamp-from">拦截来源：9008 熔断保护 · WU QUAN XIAN</div>
+        </div>
+      </div>
+      <div class="fr-flash" aria-hidden="true"></div>
     </section>
 
     <!-- ================= 视图：白脸 · 抓屏 · 尖叫 ================= -->
@@ -2227,6 +2451,11 @@
     fail: function(){
       tone({ type: 'sawtooth', f0: 420, f1: 110, dur: 0.42, vol: 0.1 });
       noise({ dur: 0.2, type: 'bandpass', f0: 1800, f1: 400, q: 1, vol: 0.12, decay: 1.5 });
+    },
+    block: function(){
+      tone({ type: 'square', f0: 220, f1: 110, dur: 0.16, vol: 0.1 });
+      tone({ type: 'square', f0: 220, f1: 110, dur: 0.16, vol: 0.1, delay: 0.2 });
+      noise({ dur: 0.3, type: 'bandpass', f0: 1500, f1: 300, q: 1, vol: 0.16, decay: 1.2 });
     }
   };
 
@@ -2271,6 +2500,8 @@
     $('#pop-card').classList.remove('grabbing', 'cancelled');
     $('#rescue-banner').classList.remove('show', 'cancel');
     $('#rp-panel').classList.remove('show', 'fail');
+    $('#view-force').classList.remove('blocked');
+    $('#b9-note').classList.remove('show');
     finishPhrase = null;
     lockTriggered = false;
     go('start');
@@ -2674,10 +2905,24 @@
   /* ============================================================
      流程 9-A：是 → 9008熔断（右侧目录文件）
      ============================================================ */
-  function startB9008(token){
+  function startB9008(token, opts){
     if (token !== runToken) return;
     buzz(30);
+    var note = $('#b9-note');
+    if (opts && opts.blocked) {
+      note.textContent = '// 强制修复已于 99% 被拦截';
+      note.classList.add('show');
+    } else {
+      note.textContent = '';
+      note.classList.remove('show');
+    }
     go('b9008');
+    // 首次进入熔断页：停留片刻后自动进入「9008强制修复」
+    if (!(opts && opts.noAuto)) {
+      later(function(){
+        if (token === runToken && state === 'b9008') startForce();
+      }, 3900);
+    }
   }
 
   $('#btn-restart').addEventListener('click', function(){
@@ -2685,6 +2930,101 @@
     sfx.click();
     resetToStart();
   });
+
+  $('#btn-force').addEventListener('click', function(){
+    if (state !== 'b9008') return;
+    sfx.click();
+    startForce();
+  });
+
+  /* ============================================================
+     流程 9-A2：9008强制修复 → 99% 被拦截 → 回到9008熔断
+     ============================================================ */
+  var FR_LOGS = [
+    [0,  '绕过签名校验'],
+    [9,  '获取临时写权限 (force)'],
+    [22, '擦除熔断标记 0x9008'],
+    [37, '重写 boot 分区'],
+    [52, '重写 system 分区'],
+    [67, '重写 vendor 分区'],
+    [81, '校验镜像完整性'],
+    [93, '写入最后区块 0x7F00']
+  ];
+
+  function startForce(){
+    if (state !== 'b9008') return;
+    clearTimers();
+    var token = ++runToken;
+    var view = $('#view-force');
+    view.classList.remove('blocked');
+    $('#fr-title').textContent = '9008强制修复';
+    $('#fr-sub').textContent = '已绕过权限校验 · 强制写入中';
+    var pctEl = $('#fr-pct');
+    var barEl = $('#fr-bar-fill');
+    var logEl = $('#fr-log');
+    pctEl.textContent = '0';
+    barEl.style.width = '0%';
+    logEl.innerHTML = '';
+    go('force');
+    sfx.on();
+    buzz([20, 40]);
+
+    function addLog(text, bad){
+      var line = document.createElement('div');
+      line.className = 'fr-log-line' + (bad ? ' bad' : '');
+      var ok = document.createElement('span');
+      ok.className = 'ok';
+      ok.textContent = bad ? '[BLOCK]' : '[ OK ]';
+      line.appendChild(ok);
+      line.appendChild(document.createTextNode(text));
+      logEl.appendChild(line);
+      while (logEl.children.length > 5) logEl.removeChild(logEl.firstChild);
+    }
+
+    var t0 = performance.now(), DUR = 3000;
+    var last = -1, li = 0;
+
+    (function step(now){
+      if (token !== runToken || state !== 'force') return;
+      var k = Math.min(1, (now - t0) / DUR);
+      var p = Math.floor((1 - Math.pow(1 - k, 1.35)) * 99);
+      if (p !== last) {
+        if (p > last + 3 && p < 99) sfx.beep();
+        last = p;
+        pctEl.textContent = p;
+        barEl.style.width = p + '%';
+        while (li < FR_LOGS.length && p >= FR_LOGS[li][0]) {
+          addLog(FR_LOGS[li][1], false);
+          li++;
+        }
+      }
+      if (k < 1) {
+        requestAnimationFrame(step);
+      } else {
+        pctEl.textContent = '99';
+        barEl.style.width = '99%';
+        // 99% 停住片刻 → 被拦截
+        later(function(){
+          if (token !== runToken || state !== 'force') return;
+          view.classList.add('blocked');
+          $('#fr-title').textContent = '强制修复被拦截';
+          $('#fr-sub').textContent = '在 99% 处被「9008 熔断保护」拦截';
+          addLog('写入被中止 · 熔断保护生效', true);
+          sfx.block();
+          buzz([60, 40, 120, 40, 180]);
+          phone.classList.remove('shake');
+          void phone.offsetWidth;
+          phone.classList.add('shake');
+        }, 480);
+        // 拦截画面停留 → 回到 9008熔断页（不再自动重试）
+        later(function(){
+          if (token !== runToken || state !== 'force') return;
+          phone.classList.remove('shake');
+          startB9008(token, { blocked: true, noAuto: true });
+        }, 480 + 3400);
+      }
+    })(t0);
+  }
 
   /* ============================================================
      流程 9-A1：是 → 女弹窗抢屏 → 救砖模块取消 → 分屏碎屏
