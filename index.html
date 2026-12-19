@@ -754,6 +754,424 @@
   .view.active .ph-flash{ animation: flashOut .5s ease-out .04s both; }
   @keyframes flashOut{ 0%{ opacity: .95; } 100%{ opacity: 0; } }
 
+  /* ============================================================
+     视图 7：再次关机（CRT 熄屏）
+     ============================================================ */
+  #view-shutdown{ background: #000; }
+  .sd-inner{
+    position: absolute; inset: 0;
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
+    gap: 16px;
+    opacity: 0;
+  }
+  .view.active .sd-inner{ animation: bootIn .25s ease .08s both; }
+  .sd-ring{
+    width: 26px; height: 26px;
+    border-radius: 50%;
+    border: 2px solid rgba(255, 255, 255, .14);
+    border-top-color: #ff2b2b;
+    animation: spin .8s linear infinite;
+  }
+  .sd-text{
+    font-size: 13px; letter-spacing: .24em; text-indent: .24em;
+    color: #9a9aa2;
+  }
+  #crt-off{
+    position: absolute; inset: 0; z-index: 70;
+    pointer-events: none;
+    background: #fff;
+    opacity: 0;
+  }
+  #crt-off.run{ animation: crtOff .62s cubic-bezier(.3, 0, .2, 1) forwards; }
+  @keyframes crtOff{
+    0%{ opacity: 0; background: #fff; transform: scale(1, 1); }
+    10%{ opacity: .95; background: #fff; transform: scale(1, 1); }
+    55%{ opacity: 1; background: #fff; transform: scale(1, .008); }
+    78%{ opacity: 1; background: #ff4a3a; transform: scale(.55, .005); box-shadow: 0 0 46px 8px rgba(255, 60, 60, .85); }
+    100%{ opacity: 0; background: #ff4a3a; transform: scale(.02, .004); }
+  }
+
+  /* ============================================================
+     视图 8：救砖模块开机
+     ============================================================ */
+  #view-boot9008{ background: #000; }
+  .b8-badge{
+    margin-bottom: 26px;
+    padding: 4px 12px 4px 15px;
+    font-family: var(--mono);
+    font-size: 11px; letter-spacing: .3em;
+    color: #ff5353;
+    border: 1px solid rgba(255, 70, 70, .45);
+    border-radius: 999px;
+    background: rgba(255, 30, 30, .07);
+  }
+
+  /* ============================================================
+     视图 9：是否9008救砖？
+     ============================================================ */
+  #view-ask9008{ background: #050506; }
+  .ask-bg{
+    position: absolute; inset: 0;
+    background:
+      radial-gradient(90% 55% at 50% 30%, rgba(255, 30, 30, .16), transparent 65%),
+      radial-gradient(110% 70% at 50% 108%, rgba(110, 0, 0, .30), transparent 62%),
+      #050506;
+  }
+  .ask-bg::after{
+    content: ""; position: absolute; inset: 0;
+    background-image:
+      linear-gradient(rgba(255, 255, 255, .035) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(255, 255, 255, .035) 1px, transparent 1px);
+    background-size: 36px 36px;
+    -webkit-mask-image: radial-gradient(80% 55% at 50% 42%, #000 15%, transparent 82%);
+    mask-image: radial-gradient(80% 55% at 50% 42%, #000 15%, transparent 82%);
+  }
+  .ask-top{
+    position: absolute; left: 0; right: 0;
+    top: calc(56px + env(safe-area-inset-top, 0px));
+    z-index: 2;
+    text-align: center;
+    font-family: var(--mono); font-size: 10.5px; letter-spacing: .3em;
+    color: rgba(255, 100, 100, .55);
+  }
+  .ask-wrap{
+    position: absolute; inset: 0; z-index: 2;
+    display: flex; align-items: center; justify-content: center;
+    padding: 20px;
+  }
+  .ask-card{
+    width: min(100%, 318px);
+    padding: 26px 18px 18px;
+    text-align: center;
+    background: linear-gradient(180deg, #1b1b20 0%, #121215 100%);
+    border: 1px solid #2f2f36;
+    border-radius: 24px;
+    box-shadow: 0 30px 70px rgba(0, 0, 0, .75), 0 0 60px rgba(255, 30, 30, .12);
+  }
+  .view.active .ask-card{ animation: cardIn .32s cubic-bezier(.2, .9, .3, 1.12) both; }
+  @keyframes cardIn{
+    from{ opacity: 0; transform: scale(.88) translateY(10px); }
+    to{ opacity: 1; transform: scale(1) translateY(0); }
+  }
+  .ask-ico{
+    width: 52px; height: 52px; margin: 0 auto 14px;
+    display: flex; align-items: center; justify-content: center;
+    font-family: var(--mono); font-size: 18px; font-weight: 800; letter-spacing: .02em;
+    color: #ff4242;
+    background: rgba(255, 40, 40, .12);
+    border: 1px solid rgba(255, 60, 60, .4);
+    border-radius: 15px;
+    box-shadow: 0 0 24px rgba(255, 30, 30, .25);
+  }
+  .ask-title{
+    margin: 0;
+    font-size: 22px; font-weight: 800; letter-spacing: .04em;
+    color: #f6f6f8;
+    text-shadow: 0 0 22px rgba(255, 40, 40, .35);
+  }
+  .ask-from{
+    display: inline-flex; align-items: center; gap: 7px;
+    margin: 12px 0 0;
+    padding: 5px 13px;
+    font-size: 12px; letter-spacing: .06em;
+    color: #c9c9cf;
+    background: rgba(255, 255, 255, .05);
+    border: 1px solid rgba(255, 255, 255, .12);
+    border-radius: 999px;
+  }
+  .ask-from i{
+    width: 6px; height: 6px; border-radius: 50%;
+    background: #ff3b30;
+    box-shadow: 0 0 8px rgba(255, 59, 48, .9);
+    animation: chipBlink 1.6s ease-in-out infinite;
+  }
+  .ask-from b{ color: #ff6464; font-weight: 700; }
+  .ask-sub{
+    margin: 10px 0 20px;
+    font-size: 12.5px; letter-spacing: .04em;
+    color: #8b8b93;
+  }
+
+  /* ============================================================
+     视图 10：9008熔断
+     ============================================================ */
+  #view-b9008{ background: #030303; }
+  #view-b9008.active{ animation: crtOn .24s ease-out; }
+  .b9-head{
+    position: absolute; top: 0; left: 0; right: 0; z-index: 3;
+    height: calc(44px + env(safe-area-inset-top, 0px));
+    padding: env(safe-area-inset-top, 0px) 16px 0;
+    display: flex; align-items: center; gap: 10px;
+    background: linear-gradient(180deg, rgba(255, 255, 255, .045), rgba(255, 255, 255, .01));
+    border-bottom: 1px solid rgba(255, 255, 255, .07);
+    font-family: var(--mono); font-size: 11px; color: #8f8f97;
+  }
+  .b9-mode{
+    flex: 1; min-width: 0;
+    white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+    letter-spacing: .08em; color: #a5a5ad;
+  }
+  .b9-main{
+    position: absolute; left: 0; right: 0;
+    top: calc(44px + env(safe-area-inset-top, 0px));
+    bottom: calc(72px + env(safe-area-inset-bottom, 0px));
+    display: flex; gap: 10px;
+    padding: 22px 16px 8px;
+  }
+  .b9-left{ flex: 1; min-width: 0; display: flex; flex-direction: column; }
+  .b9-kicker{
+    font-family: var(--mono);
+    font-size: 10px; letter-spacing: .22em;
+    color: rgba(255, 96, 96, .6);
+  }
+  .b9-title{
+    margin: 10px 0 22px;
+    display: flex; align-items: baseline; gap: 6px;
+    white-space: nowrap;
+    font-weight: 900; line-height: 1;
+  }
+  .b9-num{
+    font-family: var(--mono);
+    font-size: 46px;
+    font-size: clamp(38px, 12.2cqw, 54px);
+    color: #ff2222;
+    text-shadow: 0 0 18px rgba(255, 30, 30, .65), 0 0 54px rgba(255, 0, 0, .35);
+    animation: b9Flicker 2.6s steps(1) infinite;
+  }
+  .b9-cn{
+    font-size: 34px;
+    font-size: clamp(29px, 9.2cqw, 40px);
+    color: #ff2222;
+    letter-spacing: .02em;
+    text-shadow: 0 0 16px rgba(255, 30, 30, .6);
+  }
+  @keyframes b9Flicker{
+    0%, 42%{ opacity: 1; }
+    44%{ opacity: .35; }
+    46%{ opacity: 1; }
+    74%{ opacity: 1; }
+    76%{ opacity: .55; }
+    78%, 100%{ opacity: 1; }
+  }
+  .b9-lines{ display: flex; flex-direction: column; gap: 9px; font-family: var(--mono); line-height: 1.35; }
+  .b9-line{
+    font-size: 11px;
+    font-size: clamp(10px, 2.95cqw, 12px);
+    letter-spacing: .01em;
+    white-space: nowrap;
+    color: #e8e8ec;
+    opacity: 0;
+  }
+  .b9-line.l4{ color: #ff4a4a; text-shadow: 0 0 10px rgba(255, 30, 30, .55); }
+  .view.active .b9-line.l1{ animation: b9in .12s steps(3) .20s both; }
+  .view.active .b9-line.l2{ animation: b9in .12s steps(3) .62s both; }
+  .view.active .b9-line.l3{ animation: b9in .12s steps(3) 1.04s both; }
+  .view.active .b9-line.l4{ animation: b9in .16s steps(4) 1.46s both, glitchText .3s steps(2) 2.15s 3; }
+  @keyframes b9in{
+    from{ opacity: 0; transform: translateX(-4px); }
+    to{ opacity: 1; transform: none; }
+  }
+  .b9-state{
+    margin-top: auto;
+    padding-top: 14px;
+    display: flex; align-items: center; gap: 8px;
+    font-size: 11.5px; letter-spacing: .08em;
+    color: #8d8d96;
+    opacity: 0;
+  }
+  .view.active .b9-state{ animation: dirIn .3s ease 2.05s forwards; }
+  .b9-state i{
+    width: 7px; height: 7px; border-radius: 50%;
+    background: #ff3b30;
+    box-shadow: 0 0 10px rgba(255, 59, 48, .9);
+    animation: chipBlink 1s ease-in-out infinite;
+  }
+  .b9-dir{
+    flex: none;
+    width: 33%; min-width: 104px; max-width: 132px;
+    align-self: flex-start;
+    margin-top: 6px;
+    padding: 10px 8px 8px;
+    background: linear-gradient(180deg, rgba(22, 22, 26, .92), rgba(12, 12, 14, .92));
+    border: 1px solid rgba(255, 255, 255, .1);
+    border-radius: 12px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, .5), 0 0 26px rgba(255, 30, 30, .06);
+    opacity: 0;
+    transform: translateX(16px);
+  }
+  .view.active .b9-dir{ animation: dirIn .34s ease 1.95s forwards; }
+  @keyframes dirIn{ to{ opacity: 1; transform: translateX(0); } }
+  .dir-head{
+    padding-bottom: 6px;
+    font-size: 11.5px; font-weight: 700; letter-spacing: .1em;
+    text-align: center; color: #ff4a4a;
+    border-bottom: 1px dashed rgba(255, 255, 255, .12);
+  }
+  .dir-sub{
+    padding: 5px 0 4px;
+    font-family: var(--mono); font-size: 9.5px;
+    text-align: center; color: #6e6e77;
+  }
+  .dir-list{ list-style: none; margin: 0; padding: 0; font-family: var(--mono); font-size: 10.5px; }
+  .dir-list li{
+    display: flex; align-items: center; justify-content: space-between; gap: 4px;
+    padding: 5.5px 2px;
+    border-bottom: 1px solid rgba(255, 255, 255, .05);
+    color: #c9c9cf;
+  }
+  .dir-list li:last-child{ border-bottom: 0; }
+  .d-name{ white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .d-tag{
+    flex: none;
+    padding: 1px 4px;
+    font-family: var(--sans); font-size: 9.5px;
+    color: #77777f;
+    background: rgba(255, 255, 255, .06);
+    border-radius: 4px;
+  }
+  .d-tag.lock{ color: #ff5a5a; background: rgba(255, 40, 40, .12); }
+  .btn-restart{
+    position: absolute; left: 50%;
+    bottom: calc(18px + env(safe-area-inset-bottom, 0px));
+    transform: translateX(-50%);
+    z-index: 4;
+    padding: 10px 26px;
+    border-radius: 999px;
+    border: 1px solid rgba(255, 80, 80, .5);
+    background: rgba(255, 30, 30, .10);
+    color: #ff6a6a;
+    font-size: 13.5px; font-weight: 700; letter-spacing: .14em; text-indent: .14em;
+    white-space: nowrap;
+    cursor: pointer;
+    opacity: 0;
+    transition: background .15s ease, transform .1s ease;
+  }
+  .btn-restart:active{ transform: translateX(-50%) scale(.96); }
+  .view.active .btn-restart{ animation: btnIn .3s ease 2.45s forwards; }
+  @keyframes btnIn{
+    from{ opacity: 0; transform: translateX(-50%) translateY(8px); }
+    to{ opacity: 1; transform: translateX(-50%) translateY(0); }
+  }
+
+  /* ============================================================
+     视图 11：白脸 · 抓屏 · 尖叫
+     ============================================================ */
+  #view-horror{ background: #000; overflow: hidden; }
+  .hz-stage{
+    position: absolute; inset: -4%;
+    will-change: transform;
+  }
+  .view.active .hz-stage{
+    animation: hzShake .5s cubic-bezier(.36, .07, .19, .97) both, hzRumble .9s linear .5s infinite;
+  }
+  @keyframes hzShake{
+    10%, 90%{ transform: translate3d(-6px, 4px, 0) rotate(-.6deg); }
+    20%, 80%{ transform: translate3d(9px, -6px, 0) rotate(.7deg); }
+    30%, 50%, 70%{ transform: translate3d(-12px, 6px, 0) rotate(-.9deg); }
+    40%, 60%{ transform: translate3d(12px, -4px, 0) rotate(.8deg); }
+  }
+  @keyframes hzRumble{
+    0%, 100%{ transform: translate3d(0, 0, 0) rotate(0); }
+    20%{ transform: translate3d(1.6px, -1.2px, 0) rotate(.12deg); }
+    45%{ transform: translate3d(-1.8px, 1.4px, 0) rotate(-.14deg); }
+    70%{ transform: translate3d(1.2px, 1.6px, 0) rotate(.1deg); }
+    85%{ transform: translate3d(-1px, -.8px, 0) rotate(-.08deg); }
+  }
+  .hz-face{
+    position: absolute; inset: 0;
+    width: 100%; height: 100%;
+    object-fit: cover;
+    filter: contrast(1.1) saturate(1.08) brightness(.98);
+    transform-origin: 50% 42%;
+    pointer-events: none;
+  }
+  .view.active .hz-face{
+    animation: hzFaceIn .55s cubic-bezier(.2, .8, .2, 1) both, hzBreathe 3.4s ease-in-out .55s infinite;
+  }
+  @keyframes hzFaceIn{
+    0%{ opacity: 0; transform: scale(1.5); filter: brightness(2.4) contrast(1.1) saturate(1.08); }
+    35%{ opacity: 1; }
+    100%{ opacity: 1; transform: scale(1.04); filter: brightness(.98) contrast(1.1) saturate(1.08); }
+  }
+  @keyframes hzBreathe{
+    0%, 100%{ transform: scale(1.04); }
+    50%{ transform: scale(1.085); }
+  }
+  .hz-hand{
+    position: absolute;
+    right: -9%; bottom: -15%;
+    width: 88%;
+    height: auto;
+    transform-origin: 60% 100%;
+    filter: drop-shadow(0 0 28px rgba(0, 0, 0, .9)) brightness(.94) contrast(1.1);
+    opacity: 0;
+    pointer-events: none;
+  }
+  .view.active .hz-hand{
+    animation: hzHandIn .5s cubic-bezier(.2, .9, .25, 1.18) .16s both, hzClaw 1.7s ease-in-out .66s infinite;
+  }
+  @keyframes hzHandIn{
+    0%{ opacity: 0; transform: translate(30%, 38%) rotate(20deg) scale(.68); }
+    55%{ opacity: 1; }
+    100%{ opacity: 1; transform: translate(0, 0) rotate(2deg) scale(1); }
+  }
+  @keyframes hzClaw{
+    0%, 100%{ transform: translate(0, 0) rotate(2deg) scale(1); }
+    32%{ transform: translate(-3%, -5%) rotate(-4deg) scale(1.08); }
+    52%{ transform: translate(.5%, 1.5%) rotate(1.5deg) scale(1.02); }
+    76%{ transform: translate(-2%, -3%) rotate(-2.5deg) scale(1.05); }
+  }
+  .hz-flash{ position: absolute; inset: 0; z-index: 4; pointer-events: none; opacity: 0; }
+  .view.active .hz-flash{
+    background: radial-gradient(circle at 50% 44%, #fff 0%, rgba(255, 96, 70, .85) 42%, rgba(255, 0, 0, 0) 80%);
+    animation: hzFlash .55s ease-out both;
+  }
+  @keyframes hzFlash{
+    0%{ opacity: 1; }
+    30%{ opacity: .72; }
+    100%{ opacity: 0; }
+  }
+  .hz-blood{
+    position: absolute; inset: 0; z-index: 5; pointer-events: none;
+    background: radial-gradient(120% 90% at 50% 46%, transparent 42%, rgba(130, 0, 0, .62) 100%);
+    animation: hzPulse 1.1s ease-in-out infinite alternate;
+  }
+  @keyframes hzPulse{
+    from{ opacity: .5; }
+    to{ opacity: 1; }
+  }
+  .hz-scratch{ position: absolute; inset: 0; z-index: 6; pointer-events: none; overflow: hidden; }
+  .hz-scratch i{
+    position: absolute; left: 50%; top: 48%;
+    width: 150%; height: 3px;
+    background: linear-gradient(90deg, transparent 0%, rgba(255, 255, 255, .92) 20%, rgba(255, 120, 110, .8) 58%, transparent 100%);
+    filter: blur(.6px) drop-shadow(0 0 6px rgba(255, 255, 255, .65));
+    opacity: 0;
+  }
+  .hz-scratch i:nth-child(1){ transform: translate(-50%, -50%) rotate(-25deg); }
+  .hz-scratch i:nth-child(2){ transform: translate(-50%, calc(-50% + 30px)) rotate(-27deg) scaleX(.9) scaleY(.8); }
+  .hz-scratch i:nth-child(3){ transform: translate(-50%, calc(-50% + 58px)) rotate(-22deg) scaleX(.76) scaleY(.7); }
+  .view.active .hz-scratch i{ animation: scratch 3.4s linear .42s infinite; }
+  .view.active .hz-scratch i:nth-child(2){ animation-delay: .48s; }
+  .view.active .hz-scratch i:nth-child(3){ animation-delay: .54s; }
+  @keyframes scratch{
+    0%, 6%{ opacity: 0; }
+    11%{ opacity: .88; }
+    18%{ opacity: .25; }
+    26%{ opacity: .72; }
+    38%{ opacity: 0; }
+    54%{ opacity: 0; }
+    60%{ opacity: .78; }
+    72%{ opacity: 0; }
+    86%{ opacity: 0; }
+    90%{ opacity: .62; }
+    100%{ opacity: 0; }
+  }
+  .hz-vignette{
+    position: absolute; inset: 0; z-index: 7; pointer-events: none;
+    background: radial-gradient(120% 95% at 50% 46%, transparent 48%, rgba(0, 0, 0, .72) 100%);
+  }
+
   /* 手机震屏 */
   .phone.shake{ animation: phoneShake .5s cubic-bezier(.36, .07, .19, .97) both; }
   @keyframes phoneShake{
@@ -857,6 +1275,92 @@
       <div class="ph-flash" aria-hidden="true"></div>
     </section>
 
+    <!-- ================= 视图：再次关机 ================= -->
+    <section class="view" id="view-shutdown">
+      <div class="sd-inner">
+        <div class="sd-ring" aria-hidden="true"></div>
+        <div class="sd-text">正在关机</div>
+      </div>
+    </section>
+
+    <!-- ================= 视图：救砖模块开机 ================= -->
+    <section class="view" id="view-boot9008">
+      <div class="boot-inner">
+        <div class="b8-badge">EDL · 9008</div>
+        <div class="boot-logo" aria-hidden="true"></div>
+        <div class="boot-name">救砖模块</div>
+        <div class="boot-text">正在开机 · 检测到系统异常</div>
+        <div class="boot-bar"><i></i></div>
+      </div>
+    </section>
+
+    <!-- ================= 视图：是否9008救砖？ ================= -->
+    <section class="view" id="view-ask9008">
+      <div class="ask-bg" aria-hidden="true"></div>
+      <div class="ask-top">SYSTEM FAILED · RECOVERY REQUIRED</div>
+      <div class="ask-wrap">
+        <div class="ask-card">
+          <div class="ask-ico" aria-hidden="true">9008</div>
+          <h2 class="ask-title">是否9008救砖？</h2>
+          <div class="ask-from"><i></i><span>来自 <b>“救砖模块”</b></span></div>
+          <p class="ask-sub">系统无法启动 · 是否进入 EDL 9008 模式</p>
+          <div class="dlg-actions">
+            <button class="dlg-btn ghost" id="ask-no" type="button">否</button>
+            <button class="dlg-btn danger" id="ask-yes" type="button">是</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= 视图：9008熔断 ================= -->
+    <section class="view" id="view-b9008">
+      <div class="b9-head">
+        <span class="con-dots" aria-hidden="true"><i></i><i></i><i></i></span>
+        <span class="b9-mode">EDL · 9008 · SAHARA</span>
+        <span class="con-tag">模拟</span>
+      </div>
+      <div class="b9-main">
+        <div class="b9-left">
+          <div class="b9-kicker">// FIREHOSE FAILED</div>
+          <h2 class="b9-title"><span class="b9-num">9008</span><span class="b9-cn">熔断</span></h2>
+          <div class="b9-lines">
+            <div class="b9-line l1">WU QUAN XIAN</div>
+            <div class="b9-line l2">WU SYSTEN</div>
+            <div class="b9-line l3">NO DADT</div>
+            <div class="b9-line l4">SYSTEN NOT JIE SHOU GUANG BO</div>
+          </div>
+          <div class="b9-state"><i></i><span>设备已熔断 · 无响应</span></div>
+        </div>
+        <aside class="b9-dir">
+          <div class="dir-head">目录文件</div>
+          <div class="dir-sub">/（只读）</div>
+          <ul class="dir-list">
+            <li><span class="d-name">boot/</span><span class="d-tag">空</span></li>
+            <li><span class="d-name">system/</span><span class="d-tag">空</span></li>
+            <li><span class="d-name">data/</span><span class="d-tag">空</span></li>
+            <li><span class="d-name">cache/</span><span class="d-tag">空</span></li>
+            <li><span class="d-name">recovery/</span><span class="d-tag">空</span></li>
+            <li><span class="d-name">misc/</span><span class="d-tag">空</span></li>
+            <li><span class="d-name">vendor/</span><span class="d-tag lock">锁</span></li>
+            <li><span class="d-name">root/</span><span class="d-tag lock">锁</span></li>
+          </ul>
+        </aside>
+      </div>
+      <button class="btn-restart" id="btn-restart" type="button">↻ 重启设备</button>
+    </section>
+
+    <!-- ================= 视图：白脸 · 抓屏 · 尖叫 ================= -->
+    <section class="view" id="view-horror">
+      <div class="hz-stage">
+        <img class="hz-face" src="assets/face.jpg" alt="" draggable="false">
+        <img class="hz-hand" src="assets/hand.webp" alt="" draggable="false">
+      </div>
+      <div class="hz-flash" aria-hidden="true"></div>
+      <div class="hz-blood" aria-hidden="true"></div>
+      <div class="hz-scratch" aria-hidden="true"><i></i><i></i><i></i></div>
+      <div class="hz-vignette" aria-hidden="true"></div>
+    </section>
+
     <!-- ================= 确认弹窗 ================= -->
     <div class="overlay" id="overlay-dialog" role="dialog" aria-modal="true" aria-labelledby="dlg-title" aria-hidden="true">
       <div class="dialog">
@@ -872,12 +1376,14 @@
 
     <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
+    <div id="crt-off" aria-hidden="true"></div>
     <div class="fx-scan" aria-hidden="true"></div>
     <div class="fx-vignette" aria-hidden="true"></div>
   </div>
 </div>
 
 <audio id="phrase-audio" src="audio/phrase.mp3" preload="auto"></audio>
+<audio id="scream-audio" src="audio/scream.mp3" preload="auto"></audio>
 
 <script>
 (function(){
@@ -893,6 +1399,8 @@
   var overlay = $('#overlay-dialog');
   var toastEl = $('#toast');
   var audio = $('#phrase-audio');
+  var screamAudio = $('#scream-audio');
+  var crtOff = $('#crt-off');
 
   /* ============================================================
      状态 & 定时器管理
@@ -1025,7 +1533,11 @@
     clearTimers();
     closeDialog();
     try { audio.pause(); audio.currentTime = 0; } catch(e){}
+    try { screamAudio.pause(); screamAudio.currentTime = 0; } catch(e){}
+    audio.dataset.unlock = '0';
+    screamAudio.dataset.unlock = '0';
     try { if ('speechSynthesis' in window) window.speechSynthesis.cancel(); } catch(e){}
+    crtOff.classList.remove('run');
     $('#console-lines').innerHTML = '';
     $('#ext-log').innerHTML = '';
     $('#phrase-1').classList.remove('in');
@@ -1146,22 +1658,25 @@
     setTimeNow();
     buzz(18);
     try { audio.load(); } catch(e){}
+    try { screamAudio.load(); } catch(e){}
   }
 
-  // 在用户手势里静音解锁一次音频元素（iOS 需要）
-  function unlockPhraseAudio(){
+  // 在用户手势里静音解锁一次音频元素（iOS 需要）。
+  // 解锁用的播放结束后立刻暂停复位；若已进入正式播放（unlock 标记被清掉）则不打断。
+  function unlockAudioEl(el){
     try {
-      audio.muted = true;
-      var p = audio.play();
-      if (p && p.then) {
-        p.then(function(){
-          if (state === 'lock') { audio.pause(); audio.currentTime = 0; }
-          audio.muted = false;
-        }).catch(function(){ audio.muted = false; });
-      } else {
-        audio.pause(); audio.currentTime = 0; audio.muted = false;
-      }
-    } catch(e){ try { audio.muted = false; } catch(_){} }
+      el.dataset.unlock = '1';
+      el.muted = true;
+      var settle = function(){
+        if (el.dataset.unlock === '1') {
+          try { el.pause(); el.currentTime = 0; } catch(_){}
+        }
+        el.muted = false;
+      };
+      var p = el.play();
+      if (p && p.then) p.then(settle).catch(function(){ el.muted = false; });
+      else settle();
+    } catch(e){ try { el.muted = false; } catch(_){} }
   }
 
   function triggerSwipe(){
@@ -1171,7 +1686,8 @@
     var token = ++runToken;
     sfx.swipe();
     buzz(22);
-    unlockPhraseAudio();
+    unlockAudioEl(audio);
+    unlockAudioEl(screamAudio);
     startExtract(token);
   }
 
@@ -1343,6 +1859,7 @@
 
     // 优先播放配音；被拦截或失败则退回系统朗读
     try {
+      audio.dataset.unlock = '0';
       audio.pause();
       audio.currentTime = 0;
       audio.muted = false;
@@ -1350,19 +1867,133 @@
       if (p && p.catch) p.catch(fallbackSpeak);
     } catch(e){ fallbackSpeak(); }
 
-    // 播完 + 0.85s → 回到开始页
+    // 播完 + 0.65s → 再次关机
     finishPhrase = function(){
       if (token !== runToken || state !== 'phrase') return;
       later(function(){
-        if (token === runToken && state === 'phrase') resetToStart();
-      }, 850);
+        if (token === runToken && state === 'phrase') startShutdown();
+      }, 650);
     };
     audio.onended = finishPhrase;
 
-    // 硬兜底：无论如何 5.6s 后回到开始页
+    // 硬兜底：无论如何 5.6s 后继续往下走
     later(function(){
-      if (token === runToken && state === 'phrase') resetToStart();
+      if (token === runToken && state === 'phrase') startShutdown();
     }, 5600);
+  }
+
+  /* ============================================================
+     流程 7：再次关机（CRT 熄屏）→ 救砖模块开机
+     ============================================================ */
+  function startShutdown(){
+    clearTimers();
+    var token = ++runToken;
+    go('shutdown');
+    sfx.powerOff();
+    buzz([20, 30, 20]);
+
+    // 600ms 后 CRT 熄屏动画
+    later(function(){
+      if (token !== runToken) return;
+      crtOff.classList.remove('run');
+      void crtOff.offsetWidth;
+      crtOff.classList.add('run');
+    }, 600);
+
+    // 熄屏后黑屏片刻 → 开机（救砖模块）
+    later(function(){
+      if (token !== runToken) return;
+      crtOff.classList.remove('run');
+      startBoot9008(token);
+    }, 1650);
+  }
+
+  /* ============================================================
+     流程 8：救砖模块开机 → 是否9008救砖？
+     ============================================================ */
+  function startBoot9008(token){
+    if (token !== runToken) return;
+    sfx.on();
+    buzz([15, 30, 15]);
+    go('boot9008');
+    later(function(){
+      if (token !== runToken) return;
+      startAsk9008(token);
+    }, 1400);
+  }
+
+  function startAsk9008(token){
+    if (token !== runToken) return;
+    go('ask9008');
+    later(function(){
+      if (token !== runToken) return;
+      try { $('#ask-yes').focus({ preventScroll: true }); } catch(e){}
+    }, 140);
+  }
+
+  $('#ask-yes').addEventListener('click', function(){
+    if (state !== 'ask9008') return;
+    clearTimers();
+    var token = ++runToken;
+    sfx.click();
+    startB9008(token);
+  });
+
+  $('#ask-no').addEventListener('click', function(){
+    if (state !== 'ask9008') return;
+    sfx.click();
+    startHorror();
+  });
+
+  /* ============================================================
+     流程 9-A：是 → 9008熔断（右侧目录文件）
+     ============================================================ */
+  function startB9008(token){
+    if (token !== runToken) return;
+    buzz(30);
+    go('b9008');
+  }
+
+  $('#btn-restart').addEventListener('click', function(){
+    if (state !== 'b9008') return;
+    sfx.click();
+    resetToStart();
+  });
+
+  /* ============================================================
+     流程 9-B：否 → 白脸 · 抓屏 · 尖叫 → 回到开始页
+     ============================================================ */
+  function startHorror(){
+    clearTimers();
+    var token = ++runToken;
+    go('horror');
+    buzz([60, 40, 120, 40, 200]);
+
+    // 尖叫在手势里直接播放
+    try {
+      screamAudio.dataset.unlock = '0';
+      screamAudio.pause();
+      screamAudio.currentTime = 0;
+      screamAudio.muted = false;
+      var p = screamAudio.play();
+      if (p && p.catch) p.catch(function(){});
+    } catch(e){}
+
+    var finished = false;
+    function finishHorror(){
+      if (finished) return;
+      finished = true;
+      if (token !== runToken || state !== 'horror') return;
+      later(function(){
+        if (token === runToken && state === 'horror') resetToStart();
+      }, 1000);
+    }
+    screamAudio.onended = finishHorror;
+
+    // 硬兜底：6 秒后一定回到开始页
+    later(function(){
+      if (token === runToken && state === 'horror') resetToStart();
+    }, 6000);
   }
 
   /* ============================================================
