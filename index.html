@@ -1521,6 +1521,39 @@
   }
   .view.active .g2-flash{ animation: spFlash .55s ease-out both; }
 
+  .g2-sub{
+    position: absolute; left: 0; right: 0; bottom: 15%; z-index: 8;
+    display: flex; flex-direction: column; align-items: center; gap: 9px;
+    padding: 0 18px;
+    text-align: center;
+    pointer-events: none;
+  }
+  .g2-sub-line{
+    display: inline-block;
+    padding: 4px 13px;
+    font-size: clamp(19px, 6.2cqw, 27px);
+    font-weight: 800; letter-spacing: .08em; line-height: 1.3;
+    color: #f6e9ea;
+    background: rgba(8, 0, 0, .55);
+    border-radius: 8px;
+    text-shadow: 0 0 12px rgba(255, 40, 40, .85), 0 2px 0 rgba(0, 0, 0, .8), 0 0 26px rgba(255, 0, 0, .5);
+    opacity: 0;
+    transform: translateY(10px) scale(1.04);
+    filter: blur(2px);
+    transition: opacity .18s ease, transform .26s cubic-bezier(.2, .9, .3, 1.3), filter .18s ease;
+  }
+  .g2-sub-line.in{
+    opacity: 1; transform: none; filter: none;
+    animation: g2SubFlicker 1.7s steps(1) .2s infinite;
+  }
+  @keyframes g2SubFlicker{
+    0%, 41%{ opacity: 1; }
+    42%{ opacity: .45; }
+    44%, 71%{ opacity: 1; }
+    72%{ opacity: .6; }
+    74%, 100%{ opacity: 1; }
+  }
+
   /* ============================================================
      视图 15：救砖模块替换为正常屏幕 → 9008修复中
      ============================================================ */
@@ -1927,6 +1960,10 @@
       <div class="g2-blood" aria-hidden="true"></div>
       <div class="g2-vignette" aria-hidden="true"></div>
       <div class="g2-flash" aria-hidden="true"></div>
+      <div class="g2-sub" id="g2-sub" aria-live="polite">
+        <span class="g2-sub-line" id="g2-sub-1">9008已经熔断了，</span>
+        <span class="g2-sub-line" id="g2-sub-2">你拿什么救？</span>
+      </div>
     </section>
 
     <!-- ================= 视图：救砖模块替换为正常屏幕 · 9008修复中 ================= -->
@@ -1992,6 +2029,7 @@
 
 <audio id="phrase-audio" src="audio/phrase.mp3" preload="auto"></audio>
 <audio id="scream-audio" src="audio/scream.mp3" preload="auto"></audio>
+<audio id="line-audio" src="audio/line2.mp3" preload="auto"></audio>
 
 <script>
 (function(){
@@ -2008,6 +2046,7 @@
   var toastEl = $('#toast');
   var audio = $('#phrase-audio');
   var screamAudio = $('#scream-audio');
+  var lineAudio = $('#line-audio');
   var crtOff = $('#crt-off');
 
   /* ============================================================
@@ -2215,8 +2254,13 @@
     closeDialog();
     try { audio.pause(); audio.currentTime = 0; } catch(e){}
     try { screamAudio.pause(); screamAudio.currentTime = 0; } catch(e){}
+    try { lineAudio.pause(); lineAudio.currentTime = 0; } catch(e){}
+    lineAudio.onended = null;
     audio.dataset.unlock = '0';
     screamAudio.dataset.unlock = '0';
+    lineAudio.dataset.unlock = '0';
+    $('#g2-sub-1').classList.remove('in');
+    $('#g2-sub-2').classList.remove('in');
     try { if ('speechSynthesis' in window) window.speechSynthesis.cancel(); } catch(e){}
     crtOff.classList.remove('run');
     $('#console-lines').innerHTML = '';
@@ -2664,6 +2708,7 @@
     setGrabText(0);
     go('popup');
     sfx.popup();
+    unlockAudioEl(lineAudio);
 
     // 抢占进度 0 → 86%
     var t0 = performance.now(), GRAB = 1600, lastP = -1;
@@ -2744,10 +2789,95 @@
     go('ghost2');
     sfx.drone();
     buzz([30, 60, 30]);
+
+    var s1 = $('#g2-sub-1'), s2 = $('#g2-sub-2');
+    s1.classList.remove('in');
+    s2.classList.remove('in');
+
+    var done = false;
+    function finishLine(){
+      if (done || token !== runToken || state !== 'ghost2') return;
+      done = true;
+      // 说完停顿片刻 → 屏幕重启
+      later(function(){
+        if (token === runToken && state === 'ghost2') startRebootRepair(token);
+      }, 750);
+    }
+
+    function fallbackSpeakLine(){
+      if (done) return;
+      try {
+        if (!('speechSynthesis' in window)) { finishLine(); return; }
+        var synth = window.speechSynthesis;
+        synth.cancel();
+        var u = new SpeechSynthesisUtterance('9008已经熔断了，你拿什么救');
+        u.lang = 'zh-CN'; u.rate = 0.82; u.pitch = 0.55; u.volume = 1;
+        var voices = synth.getVoices ? synth.getVoices() : [];
+        var zh = null, i;
+        for (i = 0; i < voices.length; i++) { if (/zh[-_]CN/i.test(voices[i].lang)) { zh = voices[i]; break; } }
+        if (!zh) { for (i = 0; i < voices.length; i++) { if (/^zh/i.test(voices[i].lang)) { zh = voices[i]; break; } } }
+        if (zh) u.voice = zh;
+        u.onend = function(){ finishLine(); };
+        u.onerror = function(){ finishLine(); };
+        synth.speak(u);
+      } catch(e){ finishLine(); }
+    }
+
+    // 0.95s：女鬼开口「9008已经熔断了，你拿什么救」
     later(function(){
       if (token !== runToken || state !== 'ghost2') return;
-      startReplace(token);
-    }, 2200);
+      s1.classList.remove('in'); s2.classList.remove('in');
+      void s1.offsetWidth;
+      s1.classList.add('in');
+      buzz([25, 40]);
+      later(function(){
+        if (token === runToken && state === 'ghost2') s2.classList.add('in');
+      }, 1650);
+
+      try {
+        lineAudio.dataset.unlock = '0';
+        lineAudio.pause();
+        lineAudio.currentTime = 0;
+        lineAudio.muted = false;
+        var p = lineAudio.play();
+        if (p && p.catch) p.catch(fallbackSpeakLine);
+      } catch(e){ fallbackSpeakLine(); }
+      lineAudio.onended = finishLine;
+    }, 950);
+
+    // 硬兜底：8.2s 后无论如何进入重启
+    later(function(){
+      if (token === runToken && state === 'ghost2') {
+        done = true;
+        startRebootRepair(token);
+      }
+    }, 8200);
+  }
+
+  // 屏幕重启：CRT 熄屏 → ROOT·SIM 开机动画 → 救砖模块「9008修复中」
+  function startRebootRepair(token){
+    if (token !== runToken || state !== 'ghost2') return;
+    clearTimers();
+    try { lineAudio.pause(); lineAudio.currentTime = 0; } catch(e){}
+    try { if ('speechSynthesis' in window) window.speechSynthesis.cancel(); } catch(e){}
+
+    crtOff.classList.remove('run');
+    void crtOff.offsetWidth;
+    crtOff.classList.add('run');
+    sfx.powerOff();
+    buzz([25, 45, 25]);
+
+    later(function(){
+      if (token !== runToken) return;
+      crtOff.classList.remove('run');
+      go('reboot');
+      sfx.on();
+      buzz([15, 30, 15]);
+      later(function(){
+        if (token !== runToken) return;
+        startReplace(token);
+      }, 1850);
+    }, 680);
   }
 
   var RV_MSGS = [
@@ -2973,6 +3103,7 @@
   }
   bindAudioRetry(audio, 4);
   bindAudioRetry(screamAudio, 4);
+  bindAudioRetry(lineAudio, 4);
 
   /* ============================================================
      预热
